@@ -1,0 +1,71 @@
+/* Foundry Jump'n'Run Styles */
+
+.jump-n-run-tool {
+    /* Placeholder for potential tool-specific styles */
+}
+
+/* Config Sheet Polish (V13) */
+.jump-n-run.config-sheet .form-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    flex-wrap: wrap; /* Allow hints to wrap */
+}
+
+.jump-n-run.config-sheet .form-group label {
+    flex: 2;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.jump-n-run.config-sheet .form-fields {
+    flex: 3;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.jump-n-run.config-sheet .form-fields input[type="text"],
+.jump-n-run.config-sheet .form-fields input[type="number"] {
+    flex: 1;
+}
+
+.jump-n-run.config-sheet button.icon-button,
+.jump-n-run.config-sheet button[data-action="filePicker"] {
+    width: 32px;
+    flex: 0 0 32px;
+    height: 26px; /* Match standard input height */
+    padding: 0;
+    line-height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jump-n-run.config-sheet .hint {
+    margin: 4px 0 8px 0;
+    font-size: 0.8em;
+    color: var(--color-text-dark-primary);
+    width: 100%;
+    flex-basis: 100%;
+}
+
+/* Jump'n'Run Sprite Config in Token Config */
+.jnr-sprite-config {
+    border: 1px solid var(--color-border-light-tertiary, #999);
+    border-radius: 4px;
+    padding: 8px;
+    margin-top: 10px;
+}
+
+.jnr-sprite-config legend {
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+.jnr-sprite-config .notes {
+    font-size: 0.8em;
+    margin: 2px 0 6px 0;
+    opacity: 0.7;
+}
