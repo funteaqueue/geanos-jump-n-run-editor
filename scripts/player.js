@@ -481,8 +481,9 @@ export class PlatformerPlayer {
         }
     }
 
-    die() {
+    die(force = false) {
         if (this.dead) return;
+        if (!force && game.time.serverTime < this.invulnerableUntil) return; // Respect respawn invulnerability
         this.dead = true;
         this.hearts = 0;
 
@@ -529,7 +530,7 @@ export class PlatformerPlayer {
         }
 
         if (this.hearts <= 0) {
-            this.die();
+            this.die(true);
         }
         return true;
     }
@@ -573,7 +574,7 @@ export class PlatformerPlayer {
 
         if (!soft) {
             this.hearts = this.maxHearts;
-            this.invulnerableUntil = 0;
+            this.invulnerableUntil = game.time.serverTime + 1500; // Brief invulnerability after respawn
 
             const healthMode = game.settings.get("geanos-jump-n-run-editor", "healthMode");
             if (healthMode === "sheet" && this.token.actor) {
